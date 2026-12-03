@@ -1,0 +1,34 @@
+PRATO — versão independente (Netlify)
+=====================================
+
+O que tem aqui
+- public/                     -> o app (index.html, ícones e manifest)
+- netlify/edge-functions/ia.js -> função que chama a IA com a sua chave escondida
+- netlify.toml                -> diz ao Netlify que o site está na pasta public
+
+Variáveis que você cadastra no Netlify (Project configuration > Environment variables)
+- ANTHROPIC_API_KEY = sua chave da API (Claude Console)
+- APP_CODE          = uma senha que você inventa. O app pede essa senha uma vez,
+                      em "Configurações e backup". Sem ela ninguém usa a sua chave.
+- ANTHROPIC_MODEL   = opcional. Padrão: claude-sonnet-5-5.
+                      Para gastar menos, use claude-haiku-5-5.
+
+Passo a passo
+1. GitHub: crie um repositório (pode ser privado) chamado "prato".
+   Em "uploading an existing file", arraste a pasta public, a pasta netlify
+   e o arquivo netlify.toml. Clique em "Commit changes".
+2. Netlify: Add new project > Import an existing project > GitHub > escolha "prato".
+   Deixe o build command vazio e clique em Deploy.
+3. Chave da API: em platform.claude.com, crie a conta, adicione créditos em Billing
+   e crie a chave em API Keys. Copie a chave (ela só aparece uma vez).
+4. Netlify: cadastre ANTHROPIC_API_KEY e APP_CODE em Environment variables
+   (deixe "All scopes") e depois faça Deploys > Trigger deploy > Deploy project.
+5. iPhone: abra o endereço .netlify.app no Safari > Compartilhar >
+   Adicionar à Tela de Início. Abra pelo ícone, vá em Configurações e backup
+   (fim da aba Registro) e salve o mesmo APP_CODE.
+6. Seus dados antigos: no app do Claude, abra o Prato antigo, vá ao fim da aba
+   Registro e toque em "Copiar meus dados". No app novo, cole no campo de backup
+   e toque em "Importar texto colado".
+
+Atualizações: troque os arquivos no GitHub e o Netlify publica sozinho.
+Os dados ficam salvos no próprio iPhone; use "Exportar backup" de vez em quando.
